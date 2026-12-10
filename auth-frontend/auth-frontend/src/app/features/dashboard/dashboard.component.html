@@ -1,36 +1,88 @@
+
 <div class="dashboard">
-   <header class="dashboard-header">
-       <h1>Dashboard</h1>
-      
-       @if (currentUser(); as user) {
-           <div class="user-info">
-               <span>Welcome, {{ user.name }}!</span>
-               <button (click)="logout()" class="btn btn-secondary">
-                   Logout
-               </button>
-           </div>
-       }
-   </header>
 
+    <!-- TOP NAVIGATION -->
+    <header class="dashboard-header">
 
-   <main class="dashboard-content">
-       <div class="welcome-card">
-           <h2>Welcome to Your Dashboard</h2>
-           @if (currentUser(); as user) {
-               <p>You are logged in as <strong>{{ user.email }}</strong></p>
-               <p>Account created: {{ user.createdAt | date:'medium' }}</p>
-           }
-       </div>
+        <h1>Dashboard</h1>
 
+        <nav class="dashboard-nav">
+                <a routerLink="/dashboard" routerLinkActive="active">
+                Overview
+            </a>
 
-       <div class="info-card">
-           <h3>Your Authentication Status</h3>
-           <ul>
-               <li>✓ JWT Token stored securely</li>
-               <li>✓ Email verified</li>
-               <li>✓ Protected routes working</li>
-               <li>✓ Automatic token attachment</li>
-           </ul>
-       </div>
-   </main>
+            <a routerLink="/tasks" routerLinkActive="active">
+                Tasks
+            </a>
+        </nav>
+
+        <div class="header-right">
+            @if (currentUser(); as user) {
+                <span class="user-label">
+                    {{ user.name }}
+                </span>
+            }
+
+            <button (click)="logout()" class="btn btn-secondary">
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+    <!-- DASHBOARD CONTENT -->
+    <main class="dashboard-content">
+
+        @if (currentUser(); as user) {
+
+            <!-- WELCOME CARD -->
+            <section class="welcome-card">
+
+                <h2>Welcome to Your Dashboard</h2>
+
+                <p>
+                    You are logged in as
+                    <strong>{{ user.email }}</strong>
+                </p>
+
+                <p>
+                    Account created:
+                    {{ user.createdAt | date:'medium' }}
+                </p>
+
+                <div class="welcome-actions">
+
+                    <a routerLink="/tasks" class="btn btn-primary">
+                        Open Tasks
+                    </a>
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        disabled>
+                        Verify Session (/api/auth/me)
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- AUTHENTICATION STATUS -->
+            <section class="info-card">
+
+                <h3>Your Authentication Status</h3>
+
+                <ul>
+                    <li>✓ JWT authentication enabled</li>
+                    <li>✓ Logged in successfully</li>
+                    <li>✓ Protected routes enabled</li>
+                    <li>✓ Automatic token attachment</li>
+                </ul>
+
+            </section>
+
+        }
+
+    </main>
+
 </div>

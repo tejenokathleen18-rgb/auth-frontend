@@ -1,0 +1,105 @@
+
+<div class="admin-container">
+
+  <header class="admin-header">
+    <div>
+      <h1>Admin Dashboard</h1>
+      <p>Manage users and monitor system activities.</p>
+    </div>
+  </header>
+
+  <div class="message success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="message error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <section class="stats">
+
+    <div class="stat-card">
+      <h3>Total Users</h3>
+      <h2>{{ totalUsers }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <h3>Administrators</h3>
+      <h2>{{ totalAdmins }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <h3>Total Tasks</h3>
+      <h2>{{ totalTasks }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <h3>Completed Tasks</h3>
+      <h2>{{ completedTasks }}</h2>
+    </div>
+
+  </section>
+
+  <section class="users-section">
+
+    <div class="section-header">
+      <h2>User Management</h2>
+      <button (click)="loadUsers()">Refresh</button>
+    </div>
+
+    <p *ngIf="loading">Loading users...</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>{{ user.id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+
+            <td>
+              <select
+                [ngModel]="user.role"
+                (ngModelChange)="changeRole(user, $event)">
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+              </select>
+            </td>
+
+            <td>
+              <span [class.active]="user.isActive"
+                    [class.inactive]="!user.isActive">
+                {{ user.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+
+            <td>
+              <button
+                class="action-btn"
+                (click)="toggleUserStatus(user)">
+                {{ user.isActive ? 'Deactivate' : 'Activate' }}
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="!loading && users.length === 0">
+            <td colspan="6">No users found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+</div>

@@ -1,0 +1,246 @@
+
+/* MAIN DASHBOARD */
+.dashboard {
+    min-height: 100vh;
+    background: #f7f8fa;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #2d3748;
+}
+
+/* TOP NAVIGATION */
+.dashboard-header {
+    width: 100%;
+    min-height: 86px;
+    background: #ffffff;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+.dashboard-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    white-space: nowrap;
+    color: #2d3748;
+}
+
+/* NAVIGATION LINKS */
+.dashboard-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    height: 86px;
+}
+
+.dashboard-nav a {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #4a5568;
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.dashboard-nav a:hover,
+.dashboard-nav a.active {
+    color: #667eea;
+    border-bottom-color: #667eea;
+}
+
+/* RIGHT HEADER SECTION */
+.header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.user-label {
+    color: #718096;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 23px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5369d9;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: #e2e8f0;
+    color: #2d3748;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #cbd5e0;
+}
+
+.btn:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+/* MAIN CONTENT */
+.dashboard-content {
+    max-width: 1160px;
+    margin: 38px auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+}
+
+/* WELCOME CARD */
+.welcome-card {
+    background: #ffffff;
+    padding: 36px 32px;
+    border-radius: 13px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.welcome-card h2 {
+    color: #2d3748;
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0 0 20px;
+}
+
+.welcome-card p {
+    color: #718096;
+    font-size: 15px;
+    margin: 0 0 14px;
+    line-height: 1.5;
+}
+
+.welcome-card strong {
+    color: #4a5568;
+    font-weight: 700;
+}
+
+/* WELCOME ACTION BUTTONS */
+.welcome-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+/* AUTHENTICATION INFORMATION */
+.info-card {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.info-card h3 {
+    color: #2d3748;
+    font-size: 21px;
+    margin: 0 0 20px;
+}
+
+.info-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.info-card li {
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    background: #f0fff4;
+    color: #276749;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    .dashboard-header {
+        padding: 18px 22px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .dashboard-nav {
+        height: 45px;
+    }
+
+    .header-right {
+        margin-left: 0;
+    }
+
+    .dashboard-content {
+        margin: 25px auto;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .dashboard-nav {
+        width: 100%;
+        gap: 25px;
+    }
+
+    .header-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .dashboard-content {
+        padding: 0 15px;
+        margin: 22px auto;
+    }
+
+    .welcome-card,
+    .info-card {
+        padding: 23px;
+    }
+
+    .welcome-card h2 {
+        font-size: 21px;
+    }
+
+    .welcome-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .welcome-actions .btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

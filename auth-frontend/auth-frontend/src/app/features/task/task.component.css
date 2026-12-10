@@ -1,0 +1,192 @@
+
+.task-container {
+  padding: 30px;
+  min-height: 100vh;
+  background: #f4f6fb;
+  color: #202938;
+}
+
+.task-header {
+  margin-bottom: 25px;
+}
+
+.task-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.task-header p {
+  color: #718096;
+}
+
+.task-form,
+.task-list {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.task-form h2,
+.task-list h2 {
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input,
+textarea,
+select {
+  padding: 11px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: #64748b;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.list-header select {
+  max-width: 180px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  background: #f8fafc;
+  color: #475569;
+}
+
+td small {
+  display: block;
+  color: #718096;
+  margin-top: 5px;
+}
+
+.priority {
+  font-weight: bold;
+}
+
+.priority.low {
+  color: #16a34a;
+}
+
+.priority.medium {
+  color: #d97706;
+}
+
+.priority.high {
+  color: #dc2626;
+}
+
+.actions {
+  display: flex;
+  gap: 7px;
+}
+
+.edit-btn {
+  background: #2563eb;
+}
+
+.delete-btn {
+  background: #dc2626;
+}
+
+.empty {
+  text-align: center;
+  color: #718096;
+}
+
+.error-message {
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+@media (max-width: 700px) {
+  .task-container {
+    padding: 15px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .list-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

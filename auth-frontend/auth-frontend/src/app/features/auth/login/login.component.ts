@@ -9,8 +9,8 @@ import { AuthService } from '../../../core/services/auth.service';
    selector: 'app-login',
    standalone: true,
    imports: [CommonModule, ReactiveFormsModule, RouterLink],
-   templateUrl: './login.component.html',
-   styleUrl: './login.component.css'
+templateUrl: './login.component.html',
+ styleUrl: './login.component.css'
 })
 export class LoginComponent implements OnInit {
    private fb = inject(FormBuilder);
@@ -26,7 +26,6 @@ export class LoginComponent implements OnInit {
        email: ['', [Validators.required, Validators.email]],
        password: ['', [Validators.required, Validators.minLength(8)]]
    });
-
 
    isLoading = this.authService.isLoading;
    error = this.authService.error;
