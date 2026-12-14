@@ -1,88 +1,230 @@
 
 <div class="dashboard">
 
-    <!-- TOP NAVIGATION -->
-    <header class="dashboard-header">
+  <!-- HEADER -->
+  <header class="dashboard-header">
 
-        <h1>Dashboard</h1>
+    <div class="brand">
+      <h1>TaskFlow</h1>
+      <span>User Dashboard</span>
+    </div>
 
-        <nav class="dashboard-nav">
-                <a routerLink="/dashboard" routerLinkActive="active">
-                Overview
-            </a>
+    <nav class="dashboard-nav">
+      <a routerLink="/dashboard" routerLinkActive="active"
+        routerLinkActiveOptions="{ exact: true }">
+        Overview
+      </a>
 
-            <a routerLink="/tasks" routerLinkActive="active">
-                Tasks
-            </a>
-        </nav>
+      <a routerLink="/tasks" routerLinkActive="active">
+        My Tasks
+      </a>
+    </nav>
 
-        <div class="header-right">
-            @if (currentUser(); as user) {
-                <span class="user-label">
-                    {{ user.name }}
-                </span>
-            }
+    <div class="header-right">
 
-            <button (click)="logout()" class="btn btn-secondary">
-                Logout
-            </button>
+      @if (currentUser(); as user) {
+        <div class="user-info">
+          <span class="user-label">{{ user.name }}</span>
+          <span class="role-label">{{ userRole() }} Account</span>
+        </div>
+      }
+
+      <button
+        type="button"
+        (click)="logout()"
+        class="btn btn-secondary">
+        Logout
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-content">
+
+    @if (currentUser(); as user) {
+
+      <!-- WELCOME SECTION -->
+      <section class="welcome-card">
+
+        <div class="welcome-text">
+
+          <span class="welcome-label">USER WORKSPACE</span>
+
+          <h2>
+            Welcome back, {{ userName() }}!
+          </h2>
+
+          <p>
+            Manage your tasks, track your progress,
+            and stay organized.
+          </p>
+
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="goToTasks()">
+
+            <span>View My Tasks</span>
+            <span>→</span>
+
+          </button>
+
         </div>
 
-    </header>
+        <div class="welcome-icon">
+          <span>✓</span>
+        </div>
 
-    <!-- DASHBOARD CONTENT -->
-    <main class="dashboard-content">
+      </section>
 
-        @if (currentUser(); as user) {
+      <!-- DASHBOARD CARDS -->
+      <section class="dashboard-cards">
 
-            <!-- WELCOME CARD -->
-            <section class="welcome-card">
+        <!-- MY TASKS -->
+        <article class="info-card">
 
-                <h2>Welcome to Your Dashboard</h2>
+          <div class="card-icon">✓</div>
 
-                <p>
-                    You are logged in as
-                    <strong>{{ user.email }}</strong>
-                </p>
+          <h3>My Tasks</h3>
 
-                <p>
-                    Account created:
-                    {{ user.createdAt | date:'medium' }}
-                </p>
+          <p>
+            View and manage your assigned tasks.
+          </p>
 
-                <div class="welcome-actions">
+          <button
+            type="button"
+            class="card-link"
+            (click)="goToTasks()">
 
-                    <a routerLink="/tasks" class="btn btn-primary">
-                        Open Tasks
-                    </a>
+            Open Tasks →
+          </button>
 
-                    <button
-                        type="button"
-                        class="btn btn-secondary"
-                        disabled>
-                        Verify Session (/api/auth/me)
-                    </button>
+        </article>
 
-                </div>
+        <!-- MY ACCOUNT -->
+        <article class="info-card">
 
-            </section>
+          <div class="card-icon">👤</div>
 
-            <!-- AUTHENTICATION STATUS -->
-            <section class="info-card">
+          <h3>My Account</h3>
 
-                <h3>Your Authentication Status</h3>
+          <p>{{ userEmail() }}</p>
 
-                <ul>
-                    <li>✓ JWT authentication enabled</li>
-                    <li>✓ Logged in successfully</li>
-                    <li>✓ Protected routes enabled</li>
-                    <li>✓ Automatic token attachment</li>
-                </ul>
+          <span class="account-role">
+            {{ userRole() }}
+          </span>
 
-            </section>
+          <button
+            type="button"
+            class="card-link"
+            (click)="goToProfile()">
 
-        }
+            View Account →
+          </button>
 
-    </main>
+        </article>
+
+        <!-- ACCOUNT STATUS -->
+        <article class="info-card">
+
+          <div class="card-icon">🔒</div>
+
+          <h3>Account Status</h3>
+
+          @if (isAccountActive()) {
+            <span class="status-active">
+              Active
+            </span>
+          } @else {
+            <span class="status-inactive">
+              Inactive
+            </span>
+          }
+
+          <p>
+            Member since
+            {{ user.createdAt ? (user.createdAt | date:'mediumDate') : 'Not available' }}
+          </p>
+
+        </article>
+
+      </section>
+
+      <!-- ACCOUNT INFORMATION -->
+      <section class="account-section">
+
+        <h2>Account Information</h2>
+
+        <div class="account-details">
+
+          <div>
+            <label>Full Name</label>
+            <p>{{ userName() }}</p>
+          </div>
+
+          <div>
+            <label>Email Address</label>
+            <p>{{ userEmail() }}</p>
+          </div>
+
+          <div>
+            <label>Account Role</label>
+            <p>{{ userRole() }}</p>
+          </div>
+
+          <div>
+            <label>Account Status</label>
+
+            @if (isAccountActive()) {
+              <p class="status-active">Active</p>
+            } @else {
+              <p class="status-inactive">Inactive</p>
+            }
+
+          </div>
+
+          <div>
+            <label>Email Verification</label>
+
+            @if (user.isVerified) {
+              <p class="status-active">Verified</p>
+            } @else {
+              <p class="status-inactive">Not Verified</p>
+            }
+
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="goToProfile()">
+
+          Manage My Account
+
+        </button>
+
+      </section>
+
+    } @else {
+
+      <section class="welcome-card">
+        <div class="welcome-text">
+          <h2>Loading your dashboard...</h2>
+          <p>Please wait while we retrieve your account information.</p>
+        </div>
+      </section>
+
+    }
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="dashboard-footer">
+    <p>TaskFlow © 2026. All rights reserved.</p>
+  </footer>
 
 </div>

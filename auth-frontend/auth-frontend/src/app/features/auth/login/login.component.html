@@ -63,17 +63,18 @@
            </div>
 
 
-           <button
-               type="submit"
-               class="btn btn-primary"
-               [disabled]="isLoading()"
-           >
-               @if (isLoading()) {
-                   Signing in...
-               } @else {
-                   Sign In
-               }
-           </button>
+          <button
+  type="submit"
+  class="btn btn-primary"
+  [disabled]="loginForm.invalid || isLoading()">
+
+  @if (isLoading()) {
+    Signing in...
+  } @else {
+    Sign In
+  }
+
+</button>
        </form>
 
 

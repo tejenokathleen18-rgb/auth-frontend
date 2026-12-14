@@ -1,0 +1,222 @@
+
+<div class="task-container">
+
+  <!-- HEADER -->
+  <header class="task-header">
+    <div>
+      <h1>Task Management</h1>
+      <p>Create, organize, and monitor your tasks.</p>
+    </div>
+  </header>
+
+  <!-- SUCCESS MESSAGE -->
+  <div class="success-message" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- ERROR MESSAGE -->
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- CREATE / EDIT TASK FORM -->
+  <section class="task-form-section">
+
+    <h2>{{ editing ? 'Edit Task' : 'Create New Task' }}</h2>
+
+    <form (ngSubmit)="saveTask()" #taskFormRef="ngForm">
+
+      <div class="form-group">
+        <label>Task Title</label>
+        <input
+          type="text"
+          name="title"
+          [(ngModel)]="taskForm.title"
+          placeholder="Enter task title"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea
+          name="description"
+          [(ngModel)]="taskForm.description"
+          placeholder="Enter task description"
+          rows="4">
+        </textarea>
+      </div>
+
+      <div class="form-row">
+
+        <div class="form-group">
+          <label>Priority</label>
+          <select
+            name="priority"
+            [(ngModel)]="taskForm.priority"
+            required>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <select
+            name="status"
+            [(ngModel)]="taskForm.status"
+            required>
+            <option value="Pending">Pending</option>
+            <option value="Done">Done</option>
+            <option value="Disabled" *ngIf="isAdmin">Disabled</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label>Due Date</label>
+        <input
+          type="date"
+          name="dueDate"
+          [(ngModel)]="taskForm.dueDate"
+        />
+      </div>
+
+      <!-- ADMIN TASK ASSIGNMENT -->
+      <div class="form-group" *ngIf="isAdmin">
+        <label>Assign Task To</label>
+
+        <select
+          name="assignedTo"
+          [(ngModel)]="taskForm.assignedTo">
+
+          <option [ngValue]="null">Not Assigned</option>
+
+          <option
+            *ngFor="let user of users"
+            [ngValue]="user.id">
+            {{ user.name }} ({{ user.email }})
+          </option>
+
+        </select>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="form-actions">
+
+        <button
+          type="submit"
+          [disabled]="loading || !taskFormRef.valid">
+          {{ loading
+            ? 'Please wait...'
+            : editing
+              ? 'Update Task'
+              : 'Create Task' }}
+        </button>
+
+        <button
+          type="button"
+          class="cancel-btn"
+          *ngIf="editing"
+          (click)="cancelEdit()">
+          Cancel
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+  <!-- TASK LIST -->
+  <section class="task-list-section">
+
+    <div class="task-list-header">
+      <h2>Task List</h2>
+
+      <select
+        name="filterStatus"
+        [(ngModel)]="filterStatus">
+        <option value="All">All Tasks</option>
+        <option value="Pending">Pending</option>
+        <option value="Done">Done</option>
+        <option value="Disabled">Disabled</option>
+      </select>
+    </div>
+
+    <div *ngIf="filteredTasks.length === 0" class="empty-state">
+      <h3>No Tasks Found</h3>
+      <p>Create your first task using the form above.</p>
+    </div>
+
+    <div class="task-table-wrapper" *ngIf="filteredTasks.length > 0">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Priority</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let task of filteredTasks">
+
+            <td>
+              <strong>{{ task.title }}</strong>
+              <p>{{ task.description }}</p>
+            </td>
+
+            <td>
+              <span class="priority">
+                {{ task.priority }}
+              </span>
+            </td>
+
+            <td>
+              {{ task.dueDate ? (task.dueDate | date:'mediumDate') : 'No due date' }}
+            </td>
+
+            <td>
+              <select
+                [ngModel]="task.status"
+                (ngModelChange)="updateStatus(task, $event)"
+                [name]="'status-' + task.id">
+                <option value="Pending">Pending</option>
+                <option value="Done">Done</option>
+                <option value="Disabled" *ngIf="isAdmin">Disabled</option>
+              </select>
+            </td>
+
+            <td class="actions">
+
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="editTask(task)">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="deleteTask(task.id)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+  </section>
+
+</div>
